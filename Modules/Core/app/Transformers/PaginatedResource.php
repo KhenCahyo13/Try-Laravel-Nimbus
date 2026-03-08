@@ -2,6 +2,7 @@
 
 namespace Modules\Core\Transformers;
 
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\Resources\Json\ResourceCollection;
 
 class PaginatedResource extends ResourceCollection
@@ -16,20 +17,23 @@ class PaginatedResource extends ResourceCollection
 
     public function toArray($request): array
     {
+        /** @var LengthAwarePaginator $paginator */
+        $paginator = $this->resource;
+
         return [
             'data' => $this->resourceClass ? $this->resourceClass::collection($this->collection) : $this->collection,
             'meta' => [
-                'current_page' => $this->currentPage(),
-                'first_page_url' => $this->url(1),
-                'from' => $this->firstItem(),
-                'last_page' => $this->lastPage(),
-                'last_page_url' => $this->url($this->lastPage()),
-                'next_page_url' => $this->nextPageUrl(),
-                'path' => $this->path(),
-                'per_page' => $this->perPage(),
-                'prev_page_url' => $this->previousPageUrl(),
-                'to' => $this->lastItem(),
-                'total' => $this->total(),
+                'current_page' => $paginator->currentPage(),
+                'first_page_url' => $paginator->url(1),
+                'from' => $paginator->firstItem(),
+                'last_page' => $paginator->lastPage(),
+                'last_page_url' => $paginator->url($paginator->lastPage()),
+                'next_page_url' => $paginator->nextPageUrl(),
+                'path' => $paginator->path(),
+                'per_page' => $paginator->perPage(),
+                'prev_page_url' => $paginator->previousPageUrl(),
+                'to' => $paginator->lastItem(),
+                'total' => $paginator->total(),
             ],
         ];
     }

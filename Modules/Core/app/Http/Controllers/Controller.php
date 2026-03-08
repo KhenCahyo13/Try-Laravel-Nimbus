@@ -2,9 +2,11 @@
 
 namespace Modules\Core\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
+
 abstract class Controller
 {
-    protected function respondSuccess($data = null, $meta = null, string $message = 'Success', int $status = 200)
+    protected function respondSuccess(mixed $data = null, mixed $meta = null, string $message = 'Success', int $status = 200): JsonResponse
     {
         return response()->json([
             'success' => true,
@@ -14,7 +16,7 @@ abstract class Controller
         ], $status);
     }
 
-    protected function respondError(string $message = 'Error', int $status = 400, $errors = null)
+    protected function respondError(string $message = 'Error', int $status = 400, mixed $errors = null): JsonResponse
     {
         return response()->json([
             'success' => false,
