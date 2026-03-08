@@ -17,7 +17,7 @@ class CreateBookRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'book_category_id' => 'nullable|integer|exists:book_categories,id',
+            'book_category_id' => 'nullable|integer|exists:categories,id',
             'title' => 'required|string|max:255',
             'author' => 'required|string|max:255',
             'isbn' => 'nullable|string|max:50|unique:books,isbn',

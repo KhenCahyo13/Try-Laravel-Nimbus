@@ -19,7 +19,7 @@ class UpdateBookRequest extends FormRequest
         $bookId = $this->route('id');
 
         return [
-            'book_category_id' => 'nullable|integer|exists:book_categories,id',
+            'book_category_id' => 'nullable|integer|exists:categories,id',
             'title' => 'sometimes|required|string|max:255',
             'author' => 'sometimes|required|string|max:255',
             'isbn' => 'nullable|string|max:50|unique:books,isbn,'.$bookId,

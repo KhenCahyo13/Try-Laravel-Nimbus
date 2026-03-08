@@ -15,7 +15,7 @@ class CreateCategoryRequest extends FormRequest
     {
         return [
             'name' => 'required|string|max:255',
-            'slug' => 'required|string|max:255|unique:book_categories,slug',
+            'slug' => 'required|string|max:255|unique:categories,slug',
             'description' => 'nullable|string',
         ];
     }

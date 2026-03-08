@@ -16,7 +16,7 @@ class ListBookRequest extends FormRequest
         return [
             'search' => 'nullable|string|max:100',
             'status' => 'nullable|in:available,unavailable',
-            'book_category_id' => 'nullable|integer|exists:book_categories,id',
+            'book_category_id' => 'nullable|integer|exists:categories,id',
             'per_page' => 'nullable|integer|min:1|max:100',
         ];
     }
