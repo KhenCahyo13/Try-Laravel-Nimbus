@@ -26,7 +26,7 @@ class Book extends Model
 
     public function category(): BelongsTo
     {
-        return $this->belongsTo(BookCategory::class, 'book_category_id');
+        return $this->belongsTo(Category::class, 'book_category_id');
     }
 
     public function loans(): HasMany

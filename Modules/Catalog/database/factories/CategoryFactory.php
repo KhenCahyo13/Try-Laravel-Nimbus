@@ -4,11 +4,11 @@ namespace Modules\Catalog\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
-use Modules\Catalog\Models\BookCategory;
+use Modules\Catalog\Models\Category;
 
-class BookCategoryFactory extends Factory
+class CategoryFactory extends Factory
 {
-    protected $model = BookCategory::class;
+    protected $model = Category::class;
 
     public function definition(): array
     {

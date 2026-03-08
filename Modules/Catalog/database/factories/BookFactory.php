@@ -4,7 +4,7 @@ namespace Modules\Catalog\Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Modules\Catalog\Models\Book;
-use Modules\Catalog\Models\BookCategory;
+use Modules\Catalog\Models\Category;
 
 class BookFactory extends Factory
 {
@@ -16,7 +16,7 @@ class BookFactory extends Factory
         $stockAvailable = fake()->numberBetween(0, $stockTotal);
 
         return [
-            'book_category_id' => BookCategory::factory(),
+            'book_category_id' => Category::factory(),
             'title' => fake()->sentence(3),
             'author' => fake()->name(),
             'isbn' => fake()->unique()->numerify('978##########'),
