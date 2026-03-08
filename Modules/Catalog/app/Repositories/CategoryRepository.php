@@ -10,6 +10,10 @@ class CategoryRepository extends BaseRepository
 {
     public function __construct(private readonly Category $categoryModel) {}
 
+    /**
+     * @param  array<string, mixed>  $filters
+     * @return LengthAwarePaginator<Category>
+     */
     public function findAll(array $filters): LengthAwarePaginator
     {
         $query = $this->categoryModel->newQuery()->latest('id');
@@ -32,11 +36,17 @@ class CategoryRepository extends BaseRepository
         return $this->categoryModel->newQuery()->findOrFail($id);
     }
 
+    /**
+     * @@param array<string, mixed> $payload
+     */
     public function create(array $payload): Category
     {
         return $this->categoryModel->newQuery()->create($payload);
     }
 
+    /**
+     * @@param array<string, mixed> $payload
+     */
     public function update(Category $category, array $payload): Category
     {
         $category->update($payload);

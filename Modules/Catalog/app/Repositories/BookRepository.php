@@ -8,21 +8,21 @@ use Modules\Core\Repositories\Repository as BaseRepository;
 
 class BookRepository extends BaseRepository
 {
-    public function __construct(
-        private readonly Book $bookModel
-    ) {}
+    public function __construct(private readonly Book $bookModel) {}
 
+    /**
+     * @param  array<string, mixed>  $filters
+     * @return LengthAwarePaginator<Book>
+     */
     public function findAll(array $filters): LengthAwarePaginator
     {
-        $query = $this->bookModel
-            ->newQuery()
-            ->with('category')
-            ->latest('id');
+        $query = $this->bookModel->newQuery()->with('category')->latest('id');
 
         if (! empty($filters['search'])) {
             $search = $filters['search'];
             $query->where(function ($builder) use ($search) {
-                $builder->where('title', 'like', "%{$search}%")
+                $builder
+                    ->where('title', 'like', "%{$search}%")
                     ->orWhere('author', 'like', "%{$search}%")
                     ->orWhere('isbn', 'like', "%{$search}%");
             });
@@ -43,17 +43,20 @@ class BookRepository extends BaseRepository
 
     public function findById(int $id): Book
     {
-        return $this->bookModel
-            ->newQuery()
-            ->with('category')
-            ->findOrFail($id);
+        return $this->bookModel->newQuery()->with('category')->findOrFail($id);
     }
 
+    /**
+     * @@param array<string, mixed> $payload
+     */
     public function create(array $payload): Book
     {
         return $this->bookModel->newQuery()->create($payload);
     }
 
+    /**
+     * @@param array<string, mixed> $payload
+     */
     public function update(Book $book, array $payload): Book
     {
         $book->update($payload);
