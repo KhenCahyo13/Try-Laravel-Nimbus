@@ -1,0 +1,30 @@
+{
+    "name": "nwidart/circulation",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Circulation\\": "app/",
+            "Modules\\Circulation\\Database\\Factories\\": "database/factories/",
+            "Modules\\Circulation\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\Circulation\\Tests\\": "tests/"
+        }
+    }
+}

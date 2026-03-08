@@ -1,0 +1,11 @@
+{
+    "name": "Circulation",
+    "alias": "circulation",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Circulation\\Providers\\CirculationServiceProvider"
+    ],
+    "files": []
+}
