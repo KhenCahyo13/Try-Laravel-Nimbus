@@ -117,6 +117,7 @@ return [
 
                     'files' => [
                         'v1' => base_path('docs/openapi-v1.yaml'),
+                        'v2' => base_path('docs/openapi-v2.yaml'),
                     ],
 
                     /*
