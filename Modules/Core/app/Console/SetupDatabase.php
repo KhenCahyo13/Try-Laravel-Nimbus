@@ -13,6 +13,7 @@ class SetupDatabase extends Command
     public function handle(): int
     {
         $modules = [
+            'Auth',
             'Core',
             'Catalog',
             'Membership',

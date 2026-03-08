@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Modules\Catalog\Http\Controllers\BookController;
 use Modules\Catalog\Http\Controllers\CategoryController;
 
-Route::prefix('categories')->group(function () {
+Route::middleware('auth:jwt')->prefix('categories')->group(function () {
     Route::get('', [CategoryController::class, 'index']);
     Route::post('', [CategoryController::class, 'store']);
     Route::get('{id}', [CategoryController::class, 'show']);

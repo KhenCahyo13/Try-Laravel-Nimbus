@@ -3,6 +3,32 @@ info:
   title: Laravel Nimbus API
   version: v1
 paths:
+  /auth/login:
+    post:
+      operationId: Login
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+      responses:
+        "200":
+          description: OK
+        "401":
+          description: Unauthorized
+  /auth/logout:
+    post:
+      operationId: Logout
+      tags: [Auth]
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: OK
+        "401":
+          description: Unauthorized
   /books:
     get:
       operationId: List
@@ -69,12 +95,16 @@ paths:
     get:
       operationId: List
       tags: [Categories]
+      security:
+        - bearerAuth: []
       responses:
         "200":
           description: OK
     post:
       operationId: Create
       tags: [Categories]
+      security:
+        - bearerAuth: []
       requestBody:
         required: true
         content:
@@ -94,12 +124,16 @@ paths:
     get:
       operationId: Details by Id
       tags: [Categories]
+      security:
+        - bearerAuth: []
       responses:
         "200":
           description: OK
     put:
       operationId: Update
       tags: [Categories]
+      security:
+        - bearerAuth: []
       requestBody:
         required: true
         content:
@@ -112,6 +146,8 @@ paths:
     patch:
       operationId: Update
       tags: [Categories]
+      security:
+        - bearerAuth: []
       requestBody:
         required: true
         content:
@@ -124,11 +160,28 @@ paths:
     delete:
       operationId: Delete
       tags: [Categories]
+      security:
+        - bearerAuth: []
       responses:
         "204":
           description: No Content
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
   schemas:
+    LoginInput:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          format: password
+      required: [email, password]
     BookInput:
       type: object
       properties:

@@ -2,5 +2,6 @@
     "Catalog": true,
     "Membership": true,
     "Circulation": true,
-    "Core": true
+    "Core": true,
+    "Auth": true
 }
