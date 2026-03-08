@@ -3,6 +3,7 @@
 namespace Modules\Membership\Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Modules\Membership\Models\Member;
 
 class MembershipDatabaseSeeder extends Seeder
 {
@@ -11,6 +12,6 @@ class MembershipDatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // $this->call([]);
+        Member::factory()->count(30)->create();
     }
 }
