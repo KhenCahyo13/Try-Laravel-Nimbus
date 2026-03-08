@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\QueryException;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -61,6 +62,30 @@ return Application::configure(basePath: dirname(__DIR__))
                 [
                     "success" => false,
                     "message" => $debug ? $e->getMessage() : "Database error",
+                ],
+                500,
+            );
+        });
+
+        // Model not found (findOrFail, etc)
+        $exceptions->renderable(function (ModelNotFoundException $e, Request $request) {
+            return response()->json(
+                [
+                    "success" => false,
+                    "message" => "Data not found",
+                ],
+                404,
+            );
+        });
+
+        // Fallback custom error handler (including throw new Exception)
+        $exceptions->renderable(function (\Throwable $e, Request $request) {
+            $debug = (bool) config("app.debug");
+
+            return response()->json(
+                [
+                    "success" => false,
+                    "message" => $debug ? $e->getMessage() : "Internal server error",
                 ],
                 500,
             );
