@@ -81,7 +81,7 @@ return [
                 |
                 */
 
-                'strategy' => \Sunchayn\Nimbus\Modules\Config\Enums\RoutesProcessingStrategyEnum::AutoDetect,
+                'strategy' => \Sunchayn\Nimbus\Modules\Config\Enums\RoutesProcessingStrategyEnum::OpenAPI,
 
                 /*
                 |--------------------------------------------------------------------------
@@ -116,7 +116,7 @@ return [
                     */
 
                     'files' => [
-                        // 'v1' => base_path('docs/openapi-v1.yaml'),
+                        'v1' => base_path('docs/openapi-v1.yaml'),
                     ],
 
                     /*
@@ -129,7 +129,7 @@ return [
                     |
                     */
 
-                    'show_operation_id' => false,
+                    'show_operation_id' => true,
                 ],
 
                 /*
@@ -176,7 +176,7 @@ return [
                   |
                   */
 
-                'api_base_url' => null,
+                'api_base_url' => env('NIMBUS_API_BASE_URL', null),
             ],
 
             /*

@@ -1,0 +1,147 @@
+openapi: 3.0.3
+info:
+  title: Laravel Nimbus API
+  version: v1
+paths:
+  /books:
+    get:
+      operationId: List
+      tags: [Books]
+      responses:
+        "200":
+          description: OK
+    post:
+      operationId: Create
+      tags: [Books]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookInput"
+      responses:
+        "201":
+          description: Created
+  /books/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: Details by Id
+      tags: [Books]
+      responses:
+        "200":
+          description: OK
+    put:
+      operationId: Update
+      tags: [Books]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookInput"
+      responses:
+        "200":
+          description: OK
+    patch:
+      operationId: Update
+      tags: [Books]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookInput"
+      responses:
+        "200":
+          description: OK
+    delete:
+      operationId: deleteBook
+      tags: [Books]
+      responses:
+        "204":
+          description: No Content
+  /categories:
+    get:
+      operationId: List
+      tags: [Categories]
+      responses:
+        "200":
+          description: OK
+    post:
+      operationId: Create
+      tags: [Categories]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CategoryInput"
+      responses:
+        "201":
+          description: Created
+  /categories/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: Details by Id
+      tags: [Categories]
+      responses:
+        "200":
+          description: OK
+    put:
+      operationId: Update
+      tags: [Categories]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CategoryInput"
+      responses:
+        "200":
+          description: OK
+    patch:
+      operationId: Update
+      tags: [Categories]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CategoryInput"
+      responses:
+        "200":
+          description: OK
+    delete:
+      operationId: Delete
+      tags: [Categories]
+      responses:
+        "204":
+          description: No Content
+components:
+  schemas:
+    BookInput:
+      type: object
+      properties:
+        title:
+          type: string
+        author:
+          type: string
+        category_id:
+          type: integer
+      required: [title, author, category_id]
+    CategoryInput:
+      type: object
+      properties:
+        name:
+          type: string
+      required: [name]
