@@ -2,6 +2,9 @@
 
 namespace $CLASS_NAMESPACE$;
 
-use Illuminate\Routing\Controller;
+use Modules\Core\Http\Controllers\Controller as BaseController;
 
-class $CLASS$ extends Controller {}
+class $CLASS$ extends BaseController
+{
+    public function __construct() {}
+}

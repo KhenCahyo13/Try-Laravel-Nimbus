@@ -2,7 +2,9 @@
 
 namespace $CLASS_NAMESPACE$;
 
-class $CLASS$
+use Modules\Core\Repositories\Repository as BaseRepository;
+
+class $CLASS$ extends BaseRepository
 {
-    public function __invoke() {}
+    public function __construct() {}
 }

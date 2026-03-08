@@ -2,16 +2,9 @@
 
 namespace $CLASS_NAMESPACE$;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use Modules\Core\Http\Controllers\Controller as BaseController;
 
-class $CLASS$ extends Controller
+class $CLASS$ extends BaseController
 {
-    /**
-     * Handle the incoming request.
-     */
-    public function __invoke(Request $request)
-    {
-        return response()->json([]);
-    }
+    public function __construct() {}
 }
