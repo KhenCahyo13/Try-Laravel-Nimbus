@@ -29,9 +29,10 @@ class AuthController extends BaseController
             'id' => $user->id,
             'name' => $user->name,
             'email' => $user->email,
+        ], [
             'token' => $token,
             'token_type' => 'Bearer',
-        ], null, 'Login success');
+        ], 'Login success');
     }
 
     public function logout(Request $request): JsonResponse
