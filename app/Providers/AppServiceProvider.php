@@ -19,6 +19,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        $this->loadMigrationsFrom([
+            module_path('Core', 'database/migrations/01_laravel'),
+            module_path('Catalog', 'database/migrations/01_master'),
+            module_path('Catalog', 'database/migrations/02_book'),
+            module_path('Membership', 'database/migrations/01_master'),
+            module_path('Circulation', 'database/migrations/01_transactions'),
+        ]);
     }
 }
