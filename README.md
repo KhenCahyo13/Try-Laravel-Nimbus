@@ -1,32 +1,35 @@
 # Laravel Nimbus Research
 
-Tujuan utama project ini adalah untuk eksplorasi API Laravel berbasis OpenAPI (Laravel Nimbus).
+The main goal of this project is to try Nimbus for OpenAPI-based Laravel API exploration.
+
+## Research Notes
+[Laravel Nimbus API Docs (Notion)](https://discovered-order-684.notion.site/Laravel-Nimbus-API-Docs-31dbdbfd7900808fbee4ea3774c58a5b?pvs=74)
 
 ## Quick Start
 
-1. Install dependency backend:
+1. Install backend dependencies:
 ```bash
 composer install
 ```
 
-2. Setup environment:
+2. Set up environment:
 ```bash
 cp .env.example .env
 php artisan key:generate
 php artisan jwt:secret
 ```
 
-3. Setup database modul:
+3. Set up module database:
 ```bash
 php artisan app:setup-database
 ```
 
-4. Set relay API untuk Nimbus di `.env`:
+4. Set Nimbus API relay in `.env`:
 ```env
 NIMBUS_API_BASE_URL=http://127.0.0.1:8000
 ```
 
-5. Jalankan aplikasi dengan 2 port berbeda:
+5. Run the app on 2 different ports:
 ```bash
 # terminal 1: API
 php artisan serve --port=8000
@@ -35,15 +38,15 @@ php artisan serve --port=8000
 php artisan serve --port=8001
 ```
 
-## Akses
+## Access
 
 - Nimbus UI: `http://127.0.0.1:8001/nimbus`
 - API runtime: `http://127.0.0.1:8000/api/v1`
 
-## Catatan Penting
+## Important Notes
 
-- Konfigurasi Nimbus: `config/nimbus.php`
-- Sumber OpenAPI:
+- Nimbus config: `config/nimbus.php`
+- OpenAPI sources:
   - `docs/openapi-v1.yaml`
   - `docs/openapi-v2.yaml`
-- Endpoint backend yang aktif saat ini berada di prefix `api/v1`.
+- Active backend endpoints currently use the `api/v1` prefix.
